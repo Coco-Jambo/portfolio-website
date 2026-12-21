@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Réda Alidrissi-Omari</title>
+  <meta name="description" content="Portfolio of Réda Alidrissi-Omari, Computer Engineering student at McGill University.">
+  <meta name="theme-color" content="#0c0a1c">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="fonts/fonts.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- animated beach background (js/scene.js) -->
+  <canvas id="scene" aria-hidden="true"></canvas>
+
+  <!-- the current page is drawn in here by js/main.js -->
+  <main id="app"></main>
+
+  <!-- secret music player: click the moon 5 times -->
+  <div class="player" id="player" hidden>
+    <div class="disc" aria-hidden="true"></div>
+    <div class="player-meta">
+      <small id="playerCount">NOW PLAYING</small>
+      <div id="playerTitle">—</div>
+    </div>
+    <div class="player-ctrls">
+      <button id="prevBtn" aria-label="Previous track">|◀</button>
+      <button id="playBtn" aria-label="Play">▶</button>
+      <button id="nextBtn" aria-label="Next track">▶|</button>
+      <button id="closeBtn" aria-label="Hide player">✕</button>
+    </div>
+  </div>
+  <div class="secret" id="secret" hidden>★ SECRET FOUND! ★</div>
+  <audio id="audio" preload="none"></audio>
+
+  <!-- page transition + CRT overlay -->
+  <div class="wipe" id="wipe" aria-hidden="true"></div>
+  <div class="crt" aria-hidden="true"></div>
+
+  <script src="js/content.js"></script>
+  <script src="js/scene.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

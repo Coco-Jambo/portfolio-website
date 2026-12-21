@@ -1,0 +1,6 @@
+.claude/
+concepts/
+.DS_Store
+Thumbs.db
+*:Zone.Identifier
+NOTES.md
