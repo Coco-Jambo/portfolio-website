@@ -11,10 +11,10 @@
   z-index: 30;
   display: flex;
   align-items: center;
-  gap: 14px;
-  width: min(440px, calc(100vw - 32px));
-  min-height: 84px;
-  padding: 10px 26px;
+  gap: 11px;
+  width: min(360px, calc(100vw - 32px));
+  min-height: 66px;
+  padding: 8px 20px;
   background: var(--ink);
   border: 3px solid var(--paper);
   clip-path: polygon(0 8%, 100% 0, 97% 100%, 2% 92%);
@@ -38,7 +38,7 @@ body.player-open .page-projects {
 
 body.player-open .page-projects .page-foot {
   position: static;        /* back in the page's layout, under the content */
-  min-height: 110px;
+  min-height: 90px;
   align-items: flex-end;   /* the buttons stay at the very bottom of the taller bar */
 }
 
@@ -47,19 +47,17 @@ body.player-open .page-projects .detail {
 }
 
 /* ...and the screenshot viewer on the Projects page gets a bit smaller, so the
-   thumbnails still fit above that taller bar.
-   The screenshots can be at most this tall: the window height, minus about
-   26 --u for everything else on that page (title, tabs, thumbnails...),
-   minus 110px for the bar and 15px of breathing room.
-   They are 16:10, so the viewer's width is that height × 1.6, plus 4.4 --u
-   for the frame's borders and padding. Shrinking the WIDTH keeps the frame the
-   same shape as the screenshots (no empty strip next to them). */
+   thumbnails still fit above the player: the same limit as in css/projects.css
+   (the window minus 26.5 --u), minus 80px more for the player's corner.
+   The screenshots are 16:10, so the viewer's width is that height × 1.6, plus
+   4.4 --u for the frame. Shrinking the WIDTH keeps the frame the same shape as
+   the screenshots (no empty strip next to them). */
 body.player-open .viewer {
-  max-width: calc((100vh - 26 * var(--u) - 125px) * 1.6 + 4.4 * var(--u));
+  max-width: calc((100vh - 26.5 * var(--u) - 80px) * 1.6 + 4.4 * var(--u));
 }
 
 body.player-open .viewer .slides {
-  max-height: calc(100vh - 26 * var(--u) - 125px);   /* a safety net, same limit */
+  max-height: calc(100vh - 26.5 * var(--u) - 80px);   /* a safety net, same limit */
   min-height: 0;   /* without this, a box with an aspect-ratio refuses to get shorter than its image */
 }
 
@@ -67,8 +65,8 @@ body.player-open .viewer .slides {
 .disc {
   position: relative;
   flex: 0 0 auto;
-  width: 48px;
-  height: 48px;
+  width: 40px;
+  height: 40px;
   background: var(--accent);
   border: 3px solid var(--paper);
   clip-path: polygon(30% 0, 70% 0, 100% 30%, 100% 70%, 70% 100%, 30% 100%, 0 70%, 0 30%);
@@ -77,7 +75,7 @@ body.player-open .viewer .slides {
 .disc::after {
   content: '';
   position: absolute;
-  inset: 15px;
+  inset: 12px;
   background: var(--ink);
 }
 
@@ -96,12 +94,12 @@ body.player-open .viewer .slides {
 }
 
 .player-meta small {
-  font: 700 11px var(--label);
+  font: 700 10px var(--label);
   color: var(--accent);
 }
 
 .player-meta div {
-  font-size: 22px;
+  font-size: 18px;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;   /* "…" if the title is too long (and sliding is off) */
@@ -133,8 +131,8 @@ body.player-open .viewer .slides {
 }
 
 .player-ctrls button {
-  padding: 4px 7px;
-  font: 700 14px var(--label);
+  padding: 3px 6px;
+  font: 700 12px var(--label);
   color: var(--ink);
   background: var(--paper);
 }
@@ -147,7 +145,7 @@ body.player-open .viewer .slides {
 .secret {
   position: fixed;
   left: calc(4 * var(--u));
-  bottom: calc(2.2 * var(--u) + 104px);
+  bottom: calc(2.2 * var(--u) + 84px);
   z-index: 31;
   font: 700 14px var(--label);
   color: var(--accent2);

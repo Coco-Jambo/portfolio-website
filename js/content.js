@@ -15,7 +15,7 @@ export const CONTENT = {
 
   // Short intro in the dialogue box on the main menu (2–3 sentences fit best).
   // Leave it empty ('') to hide the box.
-  intro: "Hi, I'm Réda! I am a recent graduate in Computer Engineering with a minor in Applied Artificial Intelligence at McGill, I've interned at Amazon AWS and Morgan Stanley, building cloud ETL pipelines and full-stack tools. My main interests are cybersecurity, hardware, networking, embedded systems,and backend development.",
+  intro: "Hi, I'm Réda! I am a recent graduate in Computer Engineering with a minor in Applied Artificial Intelligence at McGill, I've interned at Amazon AWS and Morgan Stanley, building cloud ETL pipelines and full-stack tools. My main interests are cybersecurity, hardware, networking, embedded systems, and backend development.",
 
   // Shown on the Contact page
   links: [

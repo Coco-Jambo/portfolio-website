@@ -139,11 +139,11 @@
    As big as possible, but never more than:
    - 55% of the window's width (so the details panel keeps room), and
    - what fits in the window's height: the screenshots are 16:10, so their
-     width is 1.6 × the height left over (the window minus about 25 --u for
+     width is 1.6 × the height left over (the window minus about 26.5 --u for
      the title, tabs, thumbnails and the page's padding), plus 4.4 --u for the frame. */
 .viewer {
   position: relative;
-  width: min(55vw, calc((100vh - 25 * var(--u)) * 1.6 + 4.4 * var(--u)));
+  width: min(55vw, calc((100vh - 26.5 * var(--u)) * 1.6 + 4.4 * var(--u)));
   padding: calc(1 * var(--u)) calc(1.4 * var(--u)) 0;
 }
 
@@ -162,7 +162,7 @@
   scroll-snap-type: x mandatory;
   scrollbar-width: none;
   aspect-ratio: 16 / 10;
-  max-height: calc(100vh - 25 * var(--u));   /* a safety net: the viewer's width (above) already keeps it inside the window */
+  max-height: calc(100vh - 26.5 * var(--u));   /* a safety net: the viewer's width (above) already keeps it inside the window */
   background: #0e0d16;
 }
 
