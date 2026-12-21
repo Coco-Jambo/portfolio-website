@@ -104,18 +104,46 @@
   opacity: .6;
 }
 
-/* ---- two columns: viewer | details ---- */
+/* ---- the bottom bar ----
+   On this page the bottom bar (hints, CRT ON) is lifted out of the layout and
+   pinned in the bottom-right corner, so the screenshots on the left can use
+   the full height of the page. The details panel on the right stops above it.
+   ("position: absolute" places it relative to .page-projects, which has
+   "position: relative".) */
+.page-projects {
+  position: relative;
+  grid-template-rows: auto minmax(0, 1fr);   /* only title + content: no row for the bar */
+}
+
+.page-projects .page-foot {
+  position: absolute;
+  right: calc(4 * var(--u));     /* the page's own side and bottom padding (css/page.css) */
+  bottom: calc(2.2 * var(--u));
+}
+
+.page-projects .detail {
+  max-height: calc(100% - 4.6 * var(--u));   /* leave room for the bar under it */
+}
+
+/* ---- two columns: viewer | details ----
+   The viewer takes the width it needs (below); the details panel gets the rest. */
 .project {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  gap: calc(3.2 * var(--u));
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: calc(2.4 * var(--u));
   align-items: start;
   height: 100%;
 }
 
-/* ---- screenshot viewer ---- */
+/* ---- screenshot viewer ----
+   As big as possible, but never more than:
+   - 55% of the window's width (so the details panel keeps room), and
+   - what fits in the window's height: the screenshots are 16:10, so their
+     width is 1.6 × the height left over (the window minus about 25 --u for
+     the title, tabs, thumbnails and the page's padding), plus 4.4 --u for the frame. */
 .viewer {
   position: relative;
+  width: min(55vw, calc((100vh - 25 * var(--u)) * 1.6 + 4.4 * var(--u)));
   padding: calc(1 * var(--u)) calc(1.4 * var(--u)) 0;
 }
 
@@ -134,7 +162,7 @@
   scroll-snap-type: x mandatory;
   scrollbar-width: none;
   aspect-ratio: 16 / 10;
-  max-height: calc(100vh - 26 * var(--u));   /* never taller than the space left */
+  max-height: calc(100vh - 25 * var(--u));   /* a safety net: the viewer's width (above) already keeps it inside the window */
   background: #0e0d16;
 }
 
@@ -227,11 +255,6 @@
   box-shadow: 4px 4px 0 var(--ink);
   transform: skewX(-8deg) translateY(-5px);
   opacity: 1;
-}
-
-/* with thumbnails, the image area is a bit shorter so everything fits */
-.viewer.multi .slides {
-  max-height: calc(100vh - 33 * var(--u));
 }
 
 /* ---- "NO SIGNAL" placeholder (shown when a project has no screenshots) ---- */
@@ -337,7 +360,9 @@
   .cat-tab { font-size: 11px; }
   .tabs { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: thin; transform: rotate(-1deg); }   /* phones: one row you swipe */
   .tab { font-size: 15px; }
-  .viewer { padding: 8px 10px 0; }
+  .viewer { width: auto; padding: 8px 10px 0; }
+  .page-projects .page-foot { position: static; }   /* phones: the bar goes back under the page */
+  .page-projects .detail { max-height: none; }
   .slides { max-height: none; }
   .arrow { width: 26px; height: 40px; }
   .counter { font-size: 20px; }

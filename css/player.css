@@ -29,11 +29,21 @@
 /* The player sits in the empty bottom-left corner of the pages (the key
    hints, "Esc Menu" and CRT ON are in the bottom-right corner, css/page.css).
    The Projects page is the only one with something down there (the screenshot
-   thumbnails), so while the player is open, its bottom bar gets as tall as the
-   player: the thumbnails stay above it. */
+   thumbnails, which normally use the full height: css/projects.css), so while
+   the player is open, its bottom bar goes back under the page and gets as tall
+   as the player: the thumbnails stay above it. */
+body.player-open .page-projects {
+  grid-template-rows: auto minmax(0, 1fr) auto;   /* a row for the bar again */
+}
+
 body.player-open .page-projects .page-foot {
+  position: static;        /* back in the page's layout, under the content */
   min-height: 110px;
   align-items: flex-end;   /* the buttons stay at the very bottom of the taller bar */
+}
+
+body.player-open .page-projects .detail {
+  max-height: 100%;        /* the bar has its own row again: no need to leave room */
 }
 
 /* ...and the screenshot viewer on the Projects page gets a bit smaller, so the
