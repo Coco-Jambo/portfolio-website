@@ -6,6 +6,8 @@ My personal portfolio: a Persona-style menu over a retro-console (PS1 / Sega Sat
 
 ![Main menu: a moonlit pixel-art beach with a slanted Persona-style menu](docs/menu.png)
 
+![Experience page: screenshot of the experience page](docs/exp.png)
+
 ![Projects page: screenshot viewer on the left, project details on the right](docs/projects.png)
 
 ## About
