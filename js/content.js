@@ -143,7 +143,7 @@ export const CONTENT = {
   // Images: put them in images/projects/<project-folder>/ and list them
   // below in the order you want, e.g. 'images/projects/os-shell/1.png'.
   projects: [
-    
+
     // FEATURED
     {
       title: 'EMG-Based Ankle Torque Prediction',
@@ -154,7 +154,9 @@ export const CONTENT = {
         'Built a system on a 6-person team that predicts ankle force from leg muscle signals (EMG), a step toward smarter prosthetics and rehab tools.',
         "Redesigned the lab's MATLAB/Simulink data acquisition GUI for an ankle rig, recording 6 channels at 1 kHz and adding imposed movement experiments with safety checks.",
         'Tested the system with lab supervisors, fixed 6 software faults, then ran 2–3 hour sessions with 6 volunteers to collect training data.',
-        "Data trained the team's ML model (R² = 0.968); wrote the operator guide so future lab members can run experiments independently."],      images: ['images/projects/emg/emg1.jpg', 'images/projects/emg/emg2.jpg', 'images/projects/emg/emg4.png', 'images/projects/emg/emg6.png', 'images/projects/emg/emg7.png', 'images/projects/emg/emg8.png', 'images/projects/emg/emg9.png', 'images/projects/emg/emg3.png', 'images/projects/emg/emg10.png', 'images/projects/emg/emg11.png', 'images/projects/emg/emg12.png', 'images/projects/emg/emg13.png', 'images/projects/emg/emg14.png', 'images/projects/emg/emg15.png', 'images/projects/emg/emg16.png'],
+        "Data trained the team's ML model (R² = 0.968); wrote the operator guide so future lab members can run experiments independently.",
+      ],
+      images: ['images/projects/emg/emg1.jpg', 'images/projects/emg/emg2.jpg', 'images/projects/emg/emg4.png', 'images/projects/emg/emg6.png', 'images/projects/emg/emg7.png', 'images/projects/emg/emg8.png', 'images/projects/emg/emg9.png', 'images/projects/emg/emg3.png', 'images/projects/emg/emg10.png', 'images/projects/emg/emg11.png', 'images/projects/emg/emg12.png', 'images/projects/emg/emg13.png', 'images/projects/emg/emg14.png', 'images/projects/emg/emg15.png', 'images/projects/emg/emg16.png'],
       link: null,
     },
     {
@@ -167,8 +169,8 @@ export const CONTENT = {
         'Developed file upload, packetization, download, and reconstruction algorithms with end-to-end file integrity.',
         'Built a command-line user interface for controlling file transfers and network operations across connected devices.',
       ],
-      images: ["images/projects/tcp/tcp1.png", "images/projects/tcp/tcp2.png", "images/projects/tcp/tcp3.png", "images/projects/tcp/tcp4.png"],
-      link: {label: 'VIEW ON GITHUB', url: 'https://github.com/Vega32/Terminal_Chunk_Partitioner'}
+      images: ['images/projects/tcp/tcp1.png', 'images/projects/tcp/tcp2.png', 'images/projects/tcp/tcp3.png', 'images/projects/tcp/tcp4.png'],
+      link: { label: 'VIEW ON GITHUB', url: 'https://github.com/Vega32/Terminal_Chunk_Partitioner' },
     },
     {
       title: 'Custom Operating System Shell',
@@ -258,7 +260,7 @@ export const CONTENT = {
     },
     {
       title: 'Robot arm path planning with RRT-Connect',
-      tag:"Robotics",
+      tag: 'Robotics',
       category: 'ai',
       tech: ['Python', 'NumPy', 'SciPy'],
       bullets: [
@@ -334,7 +336,7 @@ export const CONTENT = {
         'Played a ringtone stored in QSPI flash through the DAC at 8 kHz, using a timer interrupt and a buffer to limit flash reads.',
         'Cut power use by 6% while waiting for the alarm by putting the processor to sleep (WFI instruction).',
       ],
-      images: ['images/projects/stm32/stm-setup.jpg', 'images/projects/stm32/stm1.jpg','images/projects/stm32/stm2.jpg', 'images/projects/stm32/stm3.jpg'],
+      images: ['images/projects/stm32/stm-setup.jpg', 'images/projects/stm32/stm1.jpg', 'images/projects/stm32/stm2.jpg', 'images/projects/stm32/stm3.jpg'],
       link: null,
     },
     {
@@ -360,7 +362,7 @@ export const CONTENT = {
         'Wrote the pipeline datapath and its pipeline registers, the register file and the immediate generator, and flushed the pipeline on taken branches.',
         'Designed a direct-mapped, write-back cache (32 blocks of 4 words) with a 7-state controller and a 16-case testbench.',
       ],
-      images: ['images/projects/riscv/riscv-viz.jpg', 'images/projects/riscv/riscv1.jpg','images/projects/riscv/riscv2.jpg', 'images/projects/riscv/riscv3.jpg'],
+      images: ['images/projects/riscv/riscv-viz.jpg', 'images/projects/riscv/riscv1.jpg', 'images/projects/riscv/riscv2.jpg', 'images/projects/riscv/riscv3.jpg'],
       link: null,
     },
     // {
@@ -404,7 +406,7 @@ export const CONTENT = {
       images: ['images/projects/skate/skate1.png', 'images/projects/skate/skate 2.png', 'images/projects/skate/skate 3.png', 'images/projects/skate/skate 4.png'],
       link: { label: 'VIEW ON GITHUB', url: 'https://github.com/Coco-Jambo/TonyHawkSkateSimulator' },
     },
-    
+
     // BACKEND
     {
       title: 'Spotify to YouTube playlist converter',
@@ -498,5 +500,51 @@ export const CONTENT = {
   // Put MP3 files in the music/ folder and list them here, e.g.
   //   { title: 'Snowboard2003 — Main Theme', file: 'music/snowboard-main.mp3' },
   music: [
+    { title: 'Bem-Vindo!',                    file: 'music/Funky Jambo - Bem-Vindo!.mp3' },
+    { title: 'Drifting Through the Galaxy',   file: 'music/Funky Jambo - Drifting Through the Galaxy.mp3' },
+    { title: 'Encuentro Bossa',               file: 'music/Funky Jambo - Encuentro Bossa.mp3' },
+    { title: 'Funky Clouds',                  file: 'music/Funky Jambo - Funky Clouds.mp3' },
+    { title: 'gran turismo galattico',        file: 'music/Funky Jambo - gran turismo galattico.mp3' },
+    { title: 'Loading...',                    file: 'music/Funky Jambo - Loading....mp3' },
+    { title: 'PlanetFunk89',                  file: 'music/Funky Jambo - PlanetFunk89.mp3' },
+    { title: 's a f a r . سفر . FM',          file: 'music/Funky Jambo - s a f a r . سفر . FM.mp3' },
+    { title: 'Sky Atlas Zone',                file: 'music/Funky Jambo - Sky Atlas Zone.mp3' },
+    { title: 'Step Forward (From Home)',      file: 'music/Funky Jambo - Step Forward (From Home).mp3' },
+    { title: 'Step Forward (To Infinity)',    file: 'music/Funky Jambo - Step Forward (To Infinity).mp3' },
+    { title: 'summer (instrumental)',         file: 'music/Funky Jambo - summer - instrumental.mp3' },
+    { title: 'The Sky Blushes When It Sees You and Your Splendor Ripples Accross the Ocean',
+      file: 'music/Funky Jambo - The Sky Blushes When It Sees You and Your Splendor Ripples Accross the Ocean.mp3' },
+    { title: 'You are a Star! (Instrumental)',file: 'music/You are a Star! instrumental [MASTERED].mp3' },
+    { title: 'Warm Sands',                    file: 'music/Funky Jambo - Warm Sands.mp3' },
+    { title: 'Wii Beach e Praça',             file: 'music/Funky Jambo - Wii Beach e Praça.mp3' },
+    { title: 'Have a Short Rest · Atlus Sound Team',      file: 'music/ATLUS Sound Team, ATLUS GAME MUSIC - Have a Short Rest.mp3' },
+    { title: 'Life Goes On · Atlus Sound Team',           file: 'music/ATLUS Sound Team, ATLUS GAME MUSIC - Life Goes On.mp3' },
+    { title: 'Phantom · Atlus Sound Team',                file: 'music/ATLUS Sound Team, ATLUS GAME MUSIC - Phantom.mp3' },
+    { title: 'Tokyo Emergency · Atlus Sound Team',        file: 'music/ATLUS Sound Team, ATLUS GAME MUSIC - Tokyo Emergency.mp3' },
+    { title: 'Royal Days · Atlus Sound Team',             file: 'music/アトラスサウンドチーム - Royal Days.mp3' },
+    { title: 'Iwatodai Dorm -Reload- · Persona 3 Reload', file: 'music/Persona 3 Reload - Iwatodai Dorm -Reload- (with Lyrics).mp3' },
+    { title: 'Underground Theme · Emapea',                file: 'music/Emapea - Underground Theme.mp3' },
+    { title: 'Incognito · Incognito',                     file: 'music/Incognito - Incognito.mp3' },
+    { title: 'Depois Do Natal · João Donato',             file: 'music/João Donato - Depois Do Natal.mp3' },
+    { title: 'Jodel · João Donato',                       file: 'music/João Donato - Jodel.mp3' },
+    { title: 'Naquela Base · João Donato',                file: 'music/João Donato - Naquela Base.mp3' },
+    { title: 'Outra Vez · João Donato',                   file: 'music/João Donato - Outra Vez.mp3' },
+    { title: 'Everything I Am (Instrumental) · Kanye West', file: 'music/Kanye West - Everything I Am [Official Instrumental].mp3' },
+    { title: 'All Spice · MF DOOM',                       file: 'music/MF DOOM - All Spice.mp3' },
+    { title: 'The Final View · Nujabes',                  file: 'music/Nujabes - The Final View.mp3' },
+    { title: 'The Space Between Two World · Nujabes',     file: 'music/Nujabes - the space between two world.mp3' },
+    { title: 'Tsurugi no Mai · Nujabes',                  file: 'music/Nujabes - tsurugi no mai.mp3' },
+    { title: 'Heven -sweet sugar mix- · ReBRiLLiANCE',    file: 'music/ReBRiLLiANCE -07 Heven -sweet sugar mix-.mp3' },
+    { title: 'Get Smart! · Shiro Sagisu',                 file: 'music/Shiro SAGISU - Get Smart!.mp3' },
+    { title: 'Shady Charade · Shiro Sagisu',              file: 'music/Shiro SAGISU - shady charade.mp3' },
+    { title: '收斂水 · Soft Lipa',                         file: 'music/Soft Lipa - 收斂水.mp3' },
+    { title: '遇見 · Soft Lipa',                           file: 'music/Soft Lipa - 遇見.mp3' },
+    { title: '關於小熊 · Soft Lipa',                       file: 'music/Soft Lipa - 關於小熊.mp3' },
+    { title: '關鍵字 (Intro) · Soft Lipa',                 file: 'music/Soft Lipa - 關鍵字 (Intro).mp3' },
+    { title: 'No Vacancy (Instrumental) · Westside Gunn', file: 'music/No Vacancy Instrumental  WestSide Gunn No Vacancy Instrumental -westside gunn instrumental.mp3' },
+    { title: 'Margiela Split Toes (Instrumental) · Westside Gunn', file: 'music/WESTSIDE GUNN - MARGIELA SPLIT TOES INSTRUMENTAL (FT. MACH-HOMMY) (PROD. BY CAMOUFLAGE MONK).mp3' },
+    { title: 'Big Al (Instrumental) · Westside Gunn', file: 'music/WESTSIDE GUNN x ROME STREETZ - BIG AL INSTRUMENTAL (PROD. BY DENNY LAFLARE).mp3' },
+    { title: 'Letters to Jun(E) · Witness',               file: 'music/Witness - Letters to Jun(E).mp3' },
+    { title: 'Poe Mans Dreams (Instrumental) · Kendrick Lamar',    file: 'music/Poe Mans Dreams Instrumental wDownload.mp3' },
   ],
 };

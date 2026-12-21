@@ -6,8 +6,8 @@
 //  Styled by: css/menu.css
 // =====================================================================
 
-import { CONTENT } from '../content.js';
-import { $, app, esc, twoDigits, load, save } from '../utils.js';
+import { CONTENT } from '../content.js';   // '../' = the folder above this one (js/)
+import { $, app, esc, twoDigits, wrapIndex, load, save } from '../utils.js';
 import { hintsHTML } from '../components.js';
 import { PAGES } from './page-list.js';
 
@@ -16,6 +16,7 @@ import { PAGES } from './page-list.js';
 // "let" (instead of "const") means the value can change later.
 let menuIndex = 0;
 
+// Other files can't change menuIndex directly; they read it with this function
 export function currentMenuIndex() {
   return menuIndex;
 }
@@ -27,9 +28,13 @@ export function currentMenuIndex() {
 
 export function menuPage() {
   const name = CONTENT.name;
+  // ['Computer Engineer', 'Montreal'] -> 'Computer Engineer <b>//</b> Montreal'
+  // (.map(esc) runs esc on every item; join puts the red "//" between them)
   const tagline = CONTENT.tagline.map(esc).join(' <b>//</b> ');
+  // one <li> per page. map passes each page and its position to menuItemHTML.
   const items = PAGES.map(menuItemHTML).join('');
 
+  // aria-hidden="true" = screen readers skip it (it's only decoration)
   return `<section class="menu-screen">
     <div class="band" aria-hidden="true"></div>
 
@@ -48,12 +53,12 @@ export function menuPage() {
   </section>`;
 }
 
-// One menu item. "--i" is its number: the CSS uses it for the staircase
-// shape and for the delay of the entrance animation.
+// One menu item, e.g. "02 EXPERIENCE". "--i" is its number: the CSS uses it
+// for the staircase shape and for the delay of the entrance animation.
 function menuItemHTML(page, i) {
-  const selected = i === menuIndex ? 'sel' : '';
+  const selected = i === menuIndex ? 'selected' : '';
   return `<li style="--i:${i}" class="${selected}">
-    <a href="#/${page.id}" data-i="${i}"><span class="num">${twoDigits(i + 1)}</span>${esc(page.label)}</a>
+    <a href="#/${page.id}"><span class="num">${twoDigits(i + 1)}</span>${esc(page.label)}</a>
   </li>`;
 }
 
@@ -66,7 +71,7 @@ function menuItemHTML(page, i) {
 // ---------------------------------------------------------------------
 
 function introHTML() {
-  if (!CONTENT.intro) return '';
+  if (!CONTENT.intro) return '';   // no intro text in content.js: no box
   const playerOpen = document.body.classList.contains('player-open');
   const hidden = load('introHidden') === 'yes' || playerOpen;
 
@@ -76,17 +81,20 @@ function introHTML() {
   </div>`;
 }
 
+// The text on the "HELLO!" button
 function introLabel(hidden) {
   return hidden ? '▶ Hello!' : 'Hello! ✕';
 }
 
-// Hide or show the intro box (also used by the music player, see music-player.js)
+// Hide (hidden = true) or show (false) the intro box.
+// Also used by the music player (music-player.js).
 export function setIntroHidden(hidden) {
   const intro = $('#intro');
   if (!intro) return;   // not on the menu: nothing to do
-  intro.classList.toggle('closed', hidden);
-  $('#introToggle').textContent = introLabel(hidden);
-  $('#introToggle').setAttribute('aria-expanded', !hidden);
+  const toggle = $('#introToggle');
+  intro.classList.toggle('closed', hidden);       // css/menu.css shrinks it to the button
+  toggle.textContent = introLabel(hidden);
+  toggle.setAttribute('aria-expanded', !hidden);  // tells screen readers if the box is open
 }
 
 
@@ -96,32 +104,39 @@ export function setIntroHidden(hidden) {
 // ---------------------------------------------------------------------
 
 export function setupMenuPage(moveFocus) {
-  // the highlight follows the mouse and the keyboard focus
-  app.querySelectorAll('.menu-list a').forEach(link => {
-    const i = Number(link.dataset.i);   // data-i="2" in the HTML -> link.dataset.i is "2"
-    link.addEventListener('mouseenter', () => selectMenu(i));
-    link.addEventListener('focus', () => selectMenu(i));
+  // The highlight follows the mouse and the keyboard focus.
+  // forEach gives each link and its position i (the same order as PAGES).
+  app.querySelectorAll('.menu-list a').forEach((link, i) => {
+    link.addEventListener('mouseenter', () => selectMenu(i));   // the mouse moves onto it
+    link.addEventListener('focus', () => selectMenu(i));        // Tab moves the focus onto it
   });
 
-  // the intro's "HELLO!" button hides / shows it, and remembers the choice
+  // The intro's "HELLO!" button hides / shows it, and remembers the choice
   const toggle = $('#introToggle');
-  if (toggle) {
-    toggle.onclick = () => {
-      const hidden = !$('#intro').classList.contains('closed');
+  if (toggle) {   // only if there is an intro box
+    toggle.addEventListener('click', () => {
+      const hidden = !$('#intro').classList.contains('closed');   // it was open -> hide it
       setIntroHidden(hidden);
       save('introHidden', hidden ? 'yes' : 'no');
-    };
+    });
   }
 
-  if (moveFocus) app.querySelector('.menu-list .sel a')?.focus({ preventScroll: true });
+  if (moveFocus) focusSelectedMenuItem();
 }
 
 
-// Highlight menu item i. This only moves the "sel" class from one item to
-// another; the CSS (css/menu.css) does all the visual work.
+// Highlight menu item i. This only moves the "selected" class from one item
+// to another; the CSS (css/menu.css) does all the visual work.
 export function selectMenu(i) {
-  menuIndex = (i + PAGES.length) % PAGES.length;   // wraps around: -1 -> the last item
+  menuIndex = wrapIndex(i, PAGES.length);   // goes round: -1 -> the last item
   app.querySelectorAll('.menu-list li').forEach((item, j) => {
-    item.classList.toggle('sel', j === menuIndex);
+    item.classList.toggle('selected', j === menuIndex);   // add on item number menuIndex, remove on the others
   });
+}
+
+
+// Move the keyboard focus to the highlighted menu item.
+// preventScroll: the browser would otherwise scroll to it.
+export function focusSelectedMenuItem() {
+  app.querySelector('.menu-list .selected a')?.focus({ preventScroll: true });
 }

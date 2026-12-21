@@ -1,9 +1,9 @@
 /* =====================================================================
    PAGE.CSS: the frame shared by every section page
 
-   Title at the top, content in the middle, "MENU" button + hints at the
-   bottom, and the dark description panel used by Experience, Volunteering
-   and Projects.
+   Title at the top, content in the middle, the key hints at the bottom
+   ("Esc Menu" is also the button back to the menu), and the dark
+   description panel used by Experience, Volunteering and Projects.
    Used by: js/components.js (headerHTML, footerHTML) and every page in js/pages/
    ===================================================================== */
 
@@ -61,25 +61,14 @@
   min-height: 0;
 }
 
+/* the bar at the bottom of every page: the key hints ("Esc Menu" is also the
+   button back to the menu) and CRT ON, in the bottom-right corner
+   (the bottom-left is kept free for the music player) */
 .page-foot {
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  justify-content: flex-end;
   gap: calc(1 * var(--u));
-}
-
-.back-btn {
-  padding: calc(.55 * var(--u)) calc(1.4 * var(--u));
-  font: 700 calc(1.1 * var(--u)) var(--label);
-  color: var(--paper);
-  background: var(--ink);
-  border: 2px solid var(--accent);
-  transform: skewX(-12deg);
-}
-
-.back-btn:hover {
-  color: var(--ink);
-  background: var(--accent);
 }
 
 /* ---- description panel (Experience, Volunteering, Projects) ---- */
@@ -135,7 +124,6 @@
   .page-title { padding-right: 34px; font-size: min(17vw, 76px); }
   .page-sub { font-size: 10px; }
   .page-body { flex: 1; }
-  .back-btn { font-size: 10px; }
 
   .detail {
     max-height: none;    /* the page scrolls instead of the panel */

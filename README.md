@@ -70,6 +70,10 @@ python3 -m http.server 8000
 
 or, in VS Code, use the **Live Server** extension (right-click `index.html` → *Open with Live Server*).
 
+## Privacy
+
+Visits are counted with [GoatCounter](https://www.goatcounter.com): no cookies, and no personal data is collected or stored.
+
 ## Credits
 
 - Fonts: [Jersey 10, Jersey 20](https://fonts.google.com/specimen/Jersey+10) and

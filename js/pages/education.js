@@ -11,6 +11,7 @@ import { headerHTML, footerHTML, logoHTML } from '../components.js';
 
 
 export function educationPage() {
+  // One card per school. map passes each school and its position to educationCardHTML.
   const cards = CONTENT.education.map(educationCardHTML).join('');
 
   return `<section class="page page-education">
@@ -19,13 +20,14 @@ export function educationPage() {
       ${cards}
       ${certificationsCardHTML()}
     </div>
-    ${footerHTML([['Esc', 'Menu']])}
+    ${footerHTML()}
   </section>`;
 }
 
 
 // One school: dates + logo on top, then the name and the degree.
-// i is the card's number, used by the CSS to tilt each card a bit differently.
+// style="--i:2" gives the card a CSS variable holding its number:
+// css/education.css uses it to tilt each card a bit differently.
 function educationCardHTML(school, i) {
   return `<article class="panel edu-card" style="--i:${i}">
     <div class="edu-top">
@@ -38,14 +40,14 @@ function educationCardHTML(school, i) {
 }
 
 
+// The certifications, all in one card
 function certificationsCardHTML() {
   const certs = CONTENT.certifications;
-  if (certs.length === 0) return '';
+  if (certs.length === 0) return '';   // no certifications: no card
 
-  const i = CONTENT.education.length;   // comes right after the schools
+  const i = CONTENT.education.length;  // its number: right after the schools
   const names = certs.map(cert => {
-    if (typeof cert === 'string') cert = { name: cert };   // a plain name works too
-    const icon = cert.logo ? logoHTML(cert) : '★';         // the logo, or a star if there's none
+    const icon = cert.logo ? logoHTML(cert) : '★';   // the logo, or a star if there's none
     return `<h2 class="cert-item">${icon} ${esc(cert.name)}</h2>`;
   }).join('');
 

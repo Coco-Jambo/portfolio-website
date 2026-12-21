@@ -7,7 +7,7 @@
 .player {
   position: fixed;
   left: calc(3 * var(--u));
-  bottom: calc(7.5 * var(--u));
+  bottom: calc(2.2 * var(--u));   /* level with the bottom of the pages' bottom bar (css/page.css) */
   z-index: 30;
   display: flex;
   align-items: center;
@@ -24,6 +24,33 @@
 
 @keyframes popIn {
   from { transform: rotate(-3deg) scale(.2); }
+}
+
+/* The player sits in the empty bottom-left corner of the pages (the key
+   hints, "Esc Menu" and CRT ON are in the bottom-right corner, css/page.css).
+   The Projects page is the only one with something down there (the screenshot
+   thumbnails), so while the player is open, its bottom bar gets as tall as the
+   player: the thumbnails stay above it. */
+body.player-open .page-projects .page-foot {
+  min-height: 110px;
+  align-items: flex-end;   /* the buttons stay at the very bottom of the taller bar */
+}
+
+/* ...and the screenshot viewer on the Projects page gets a bit smaller, so the
+   thumbnails still fit above that taller bar.
+   The screenshots can be at most this tall: the window height, minus about
+   26 --u for everything else on that page (title, tabs, thumbnails...),
+   minus 110px for the bar and 15px of breathing room.
+   They are 16:10, so the viewer's width is that height × 1.6, plus 4.4 --u
+   for the frame's borders and padding. Shrinking the WIDTH keeps the frame the
+   same shape as the screenshots (no empty strip next to them). */
+body.player-open .viewer {
+  max-width: calc((100vh - 26 * var(--u) - 125px) * 1.6 + 4.4 * var(--u));
+}
+
+body.player-open .viewer .slides {
+  max-height: calc(100vh - 26 * var(--u) - 125px);   /* a safety net, same limit */
+  min-height: 0;   /* without this, a box with an aspect-ratio refuses to get shorter than its image */
 }
 
 /* the octagon "record" that spins while playing */
@@ -67,7 +94,27 @@
   font-size: 22px;
   white-space: nowrap;
   overflow: hidden;
-  text-overflow: ellipsis;   /* "…" if the title is too long */
+  text-overflow: ellipsis;   /* "…" if the title is too long (and sliding is off) */
+}
+
+/* A title too long for the player slides left to show its end, then back.
+   js/music-player.js adds the class "slide" and sets two values:
+     --shift  how far to slide (how much of the title doesn't fit)
+     --time   how long one slide takes (longer titles slide for longer) */
+#playerTitle.slide {
+  text-overflow: clip;
+}
+
+#playerTitle.slide span {
+  display: inline-block;   /* "transform" only moves boxes, not plain text */
+  animation: slideTitle var(--time) ease-in-out infinite alternate;
+}
+
+/* "alternate" plays it forwards, then backwards, forever.
+   It waits at each end (0–15% and 85–100%) so the start and the end can be read. */
+@keyframes slideTitle {
+  0%, 15%   { transform: translateX(0); }
+  85%, 100% { transform: translateX(var(--shift)); }
 }
 
 .player-ctrls {
@@ -90,7 +137,7 @@
 .secret {
   position: fixed;
   left: calc(4 * var(--u));
-  bottom: calc(7.5 * var(--u) + 104px);
+  bottom: calc(2.2 * var(--u) + 104px);
   z-index: 31;
   font: 700 14px var(--label);
   color: var(--accent2);
@@ -124,4 +171,8 @@
 
   /* while the player is open, leave room under the page so nothing stays hidden behind it */
   body.player-open #app { padding-bottom: 90px; }
+  /* (the #app rule above already makes room here, so undo the computer-screen rules) */
+  body.player-open .page-projects .page-foot { min-height: 0; }
+  body.player-open .viewer { max-width: none; }
+  body.player-open .viewer .slides { max-height: none; }
 }

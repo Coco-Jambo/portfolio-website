@@ -137,7 +137,7 @@
   transform: rotate(-9deg);
 }
 
-/* staircase: each item is pushed right by its number (--i is set in main.js) */
+/* staircase: each item is pushed right by its number (--i is set in js/pages/menu.js) */
 .menu-list li {
   position: relative;
   margin-left: calc(var(--i) * 1.8 * var(--u));
@@ -168,8 +168,8 @@
     3px 3px 0 var(--ink);
 }
 
-/* ---- the selected item (main.js moves the "sel" class around) ---- */
-.menu-list li.sel a {
+/* ---- the selected item (js/pages/menu.js moves the "selected" class around) ---- */
+.menu-list li.selected a {
   z-index: 1;
   margin: calc(.7 * var(--u)) 0 calc(1 * var(--u)) calc(-2.8 * var(--u));
   padding-left: calc(2.8 * var(--u));
@@ -178,28 +178,28 @@
   text-shadow: none;
 }
 
-.menu-list li.sel .num {
+.menu-list li.selected .num {
   top: calc(1 * var(--u));
   font-size: calc(2.1 * var(--u));
   color: var(--paper);
 }
 
 /* two jagged banners behind the selected text: cream (::before) and red (::after) */
-.menu-list li.sel a::before,
-.menu-list li.sel a::after {
+.menu-list li.selected a::before,
+.menu-list li.selected a::after {
   content: '';
   position: absolute;
   inset: -4px calc(-2.8 * var(--u)) 4px calc(-.7 * var(--u));
   clip-path: polygon(0 22%, 7% 0, 100% 12%, 95% 62%, 100% 100%, 9% 86%, 3% 100%);
 }
 
-.menu-list li.sel a::before {
+.menu-list li.selected a::before {
   z-index: -2;
   background: var(--paper);
   transform: translate(10px, 8px) rotate(2deg);   /* offset, so it peeks out */
 }
 
-.menu-list li.sel a::after {
+.menu-list li.selected a::after {
   z-index: -1;
   background: var(--accent);
   animation: pop .18s steps(3);   /* 3 choppy frames */
@@ -213,7 +213,7 @@
 }
 
 /* the yellow arrow: an empty box whose left border is drawn as a triangle */
-.menu-list li.sel::before {
+.menu-list li.selected::before {
   content: '';
   position: absolute;
   z-index: 2;   /* drawn on top of the banner */
@@ -284,11 +284,11 @@
   .menu-list { margin: 16px 0 0 48px; transform: rotate(-5deg); }
   .menu-list li { margin-left: calc(var(--i) * 6px); }
   .menu-list a { font-size: min(10vw, 44px); }
-  .menu-list li.sel a { font-size: min(13.5vw, 60px); }
+  .menu-list li.selected a { font-size: min(13.5vw, 60px); }
   .menu-list .num { top: 4px; font-size: 13px; }
-  .menu-list li.sel .num { top: 8px; font-size: 15px; }
+  .menu-list li.selected .num { top: 8px; font-size: 15px; }
 
-  .menu-list li.sel::before {
+  .menu-list li.selected::before {
     left: -36px;
     top: 22px;
     border-left-width: 24px;

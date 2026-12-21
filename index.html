@@ -33,7 +33,7 @@
   <div class="player" id="player" hidden>
     <div class="disc" aria-hidden="true"></div>
     <div class="player-meta">
-      <small id="playerCount">NOW PLAYING</small>
+      <small>NOW PLAYING</small>
       <div id="playerTitle">—</div>
     </div>
     <div class="player-ctrls">
@@ -53,5 +53,16 @@
   <!-- all the JavaScript starts from main.js, which loads the other files it needs.
        type="module" lets the files use "import" / "export" to share code. -->
   <script type="module" src="js/main.js"></script>
+
+  <!-- Visitor counter: GoatCounter (no cookies, no personal data).
+       Dashboard: https://coco-personal-website.goatcounter.com
+       To turn counting off, delete these two <script> tags. -->
+  <script>
+    // Count each page (#/projects, #/contact...) separately: by default
+    // GoatCounter ignores the part of the address after "#".
+    window.goatcounter = { path: () => location.pathname + location.hash };
+  </script>
+  <script data-goatcounter="https://coco-personal-website.goatcounter.com/count"
+          async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>

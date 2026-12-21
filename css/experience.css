@@ -40,7 +40,7 @@
 }
 
 /* the selected entry */
-.entry-tab.on {
+.entry-tab.selected {
   color: var(--ink);
   background: var(--accent);
   border-color: var(--ink);

@@ -13,7 +13,7 @@
   padding: calc(1 * var(--u)) calc(1 * var(--u)) 0;
 }
 
-/* each card is tilted a little differently (--i is set in main.js) */
+/* each card is tilted a little differently (--i is set in js/pages/education.js) */
 .edu-card {
   transform: rotate(calc(-1.2deg + var(--i) * .6deg));
 }
@@ -79,5 +79,4 @@
   .edu-card .cert-item { font-size: 26px; }
   .edu-top { flex-wrap: wrap; justify-content: flex-start; row-gap: 12px; }   /* logo goes under the date if needed */
   .edu-top .logo { height: 34px; max-width: 100%; }
-  .edu-top .date-chip { white-space: nowrap; }
 }

@@ -9,7 +9,7 @@
 //           e.g. to make the image carousel work
 //
 //  To add a new page: make a file like skills.js, import it here and add
-//  a line to the list (and some CSS for it in css/).
+//  a block to the list (and some CSS for it in css/).
 // =====================================================================
 
 import { educationPage } from './education.js';
@@ -19,6 +19,9 @@ import { skillsPage } from './skills.js';
 import { contactPage } from './contact.js';
 
 
+// A list ( [ ... ] ) of objects ( { ... } ). Note that render: educationPage
+// stores the function itself (no brackets after its name): navigation.js
+// calls it later, as page.render(index), when that page is opened.
 export const PAGES = [
   {
     id: 'education',

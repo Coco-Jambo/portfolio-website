@@ -11,7 +11,6 @@
 .projects-head {
   display: flex;
   flex-direction: column;
-  gap: 0;
   min-width: 0;
 }
 
@@ -52,7 +51,7 @@
   transform: skewX(-14deg) translateY(-3px);
 }
 
-.cat-tab.on {
+.cat-tab.selected {
   color: var(--ink);
   background: var(--accent2);
   border-color: var(--ink);
@@ -92,7 +91,7 @@
   transform: skewX(-14deg) translateY(-3px);
 }
 
-.tab.on {
+.tab.selected {
   color: var(--ink);
   background: var(--accent);
   border-color: var(--ink);
@@ -166,12 +165,12 @@
   transition: transform .12s;
 }
 
-.arrow.l {
+.arrow.left {
   left: 0;
   clip-path: polygon(100% 0, 0 50%, 100% 100%);
 }
 
-.arrow.r {
+.arrow.right {
   right: 0;
   clip-path: polygon(0 0, 100% 50%, 0 100%);
 }
@@ -223,7 +222,7 @@
   object-fit: cover;
 }
 
-.thumb.on {
+.thumb.selected {
   border-color: var(--accent);
   box-shadow: 4px 4px 0 var(--ink);
   transform: skewX(-8deg) translateY(-5px);

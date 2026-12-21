@@ -18,6 +18,7 @@ import { pixels } from './pixels.js';
 // There's one table per colour; red and blue bend very slightly
 // differently, which adds a little colour fringing at the edges.
 function makeBendTable(strength) {
+  // Int32Array: a fixed-size list of whole numbers, one per pixel
   const table = new Int32Array(W * H);
   for (let y = 0; y < H; y++) {
     for (let x = 0; x < W; x++) {
@@ -30,6 +31,7 @@ function makeBendTable(strength) {
       // back from -1..1 to a pixel number, kept inside the picture
       const fromX = pixelIndex((u * stretch + 1) / 2 * W, W);
       const fromY = pixelIndex((v * stretch + 1) / 2 * H, H);
+      // store where that pixel's numbers start in "pixels" (3 numbers per pixel)
       table[y * W + x] = (fromY * W + fromX) * 3;
     }
   }
@@ -41,7 +43,7 @@ function pixelIndex(position, size) {
   return Math.min(size - 1, Math.max(0, Math.floor(position)));
 }
 
-// made once, when the page loads
+// The three tables, made once when the page loads (they never change)
 const BEND = [
   makeBendTable(CURVE + .0016),   // red
   makeBendTable(CURVE),           // green
@@ -52,16 +54,19 @@ const BEND = [
 // Copy "pixels" into the canvas image (an ImageData: 4 numbers per pixel:
 // red, green, blue, opacity). curved = false skips the bending (CRT OFF).
 export function copyToImage(image, curved) {
+  // p goes through every pixel, numbered 0, 1, 2... row after row
   for (let p = 0; p < W * H; p++) {
-    const x = p % W;
-    const y = Math.floor(p / W);
+    const x = p % W;               // the column: the remainder after removing full rows
+    const y = Math.floor(p / W);   // the row: how many full rows come before it
+    // the dither pattern nudges each pixel up or down by up to 4 before rounding
     const offset = (dither(x, y) - .5) * 8;
 
-    for (let k = 0; k < 3; k++) {
-      const from = curved ? BEND[k][p] : p * 3;
+    for (let k = 0; k < 3; k++) {  // k = 0, 1, 2: red, green, blue
+      const from = curved ? BEND[k][p] : p * 3;   // which pixel of our drawing to read
+      // round to the nearest multiple of 8 (only 32 levels, like the PS1)
       const value = Math.round((pixels[from + k] + offset) / 8) * 8;
-      image.data[p * 4 + k] = Math.max(0, Math.min(255, value));
+      image.data[p * 4 + k] = Math.max(0, Math.min(255, value));   // kept between 0 and 255
     }
-    image.data[p * 4 + 3] = 255;   // fully opaque
+    image.data[p * 4 + 3] = 255;   // opacity: fully opaque
   }
 }

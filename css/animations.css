@@ -6,7 +6,7 @@
    Used by: js/navigation.js (adds the "enter" and "go" classes)
    ===================================================================== */
 
-/* ---- entrance: only when arriving on a new page (main.js adds "enter" to #app) ----
+/* ---- entrance: only when arriving on a new page (js/navigation.js adds "enter" to #app) ----
    "both" keeps each element hidden until its delay is over. */
 .enter .page-head,
 .enter .name {
@@ -37,7 +37,7 @@
 @keyframes rise       { from { translate: 0 40px;  opacity: 0; } }
 @keyframes fade       { from { opacity: 0; } }
 
-/* ---- red sweep between pages (main.js adds the "go" class) ---- */
+/* ---- red sweep between pages (js/navigation.js adds the "go" class) ---- */
 .wipe {
   position: fixed;
   top: -10%;
