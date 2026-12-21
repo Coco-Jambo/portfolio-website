@@ -1,0 +1,290 @@
+/* =====================================================================
+   BASE.CSS: colours, fonts, the size unit, and pieces used everywhere
+
+   Loaded first, so everything else can use what is defined here.
+
+   Things to know about CSS:
+     - A rule looks like   .chip { color: red; }   ".chip" chooses WHICH
+       elements (here: every element with class="chip") and the part inside
+       { } says HOW they look.
+     - Names starting with -- (like --accent) are variables: write them once
+       in :root, use them anywhere with var(--accent).
+     - Most sizes are  calc(N * var(--u)).  --u is 14.4px on a 1440x900
+       screen and grows/shrinks with the window, so the whole layout scales
+       like a game screen.
+   ===================================================================== */
+
+:root {
+  /* colours */
+  --ink: #0c0a1c;                   /* almost black */
+  --panel: rgba(12, 10, 28, .92);   /* ink, slightly see-through */
+  --paper: #fff4e2;                 /* cream */
+  --text: #f1e6d6;                  /* body text */
+  --muted: #b8a8c6;                 /* secondary text */
+  --accent: #ff2e4d;                /* red / pink */
+  --accent2: #ffe066;               /* yellow */
+
+  /* the size unit: the smaller of "1% of the width" and "1.6% of the height" */
+  --u: min(1vw, 1.6vh);
+
+  /* fonts */
+  --display: 'Jersey 10', 'Arial Narrow', sans-serif;   /* big titles */
+  --body: 'Jersey 20', 'Arial Narrow', sans-serif;      /* readable text */
+  --label: 'Silkscreen', monospace;                     /* small labels */
+
+  /* description text size: grows with the screen, but stays between 18px and 27px */
+  --body-size: clamp(18px, calc(1.62 * var(--u)), 27px);
+
+  /* a 3px dark outline around text, made of 8 shadows (one per direction) */
+  --outline:
+    3px 0 var(--ink), -3px 0 var(--ink), 0 3px var(--ink), 0 -3px var(--ink),
+    3px 3px var(--ink), -3px -3px var(--ink), 3px -3px var(--ink), -3px 3px var(--ink);
+}
+
+
+* {
+  box-sizing: border-box;
+  scrollbar-width: thin;
+  scrollbar-color: var(--accent) transparent;   /* thin pink scrollbars */
+}
+
+html,
+body {
+  margin: 0;
+  height: 100%;
+  background: var(--ink);
+  color: var(--text);
+}
+
+body {
+  font-family: var(--body);
+  font-variant-ligatures: none;
+  overflow: hidden;   /* #app does the scrolling instead */
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+}
+
+/* yellow outline when using the keyboard */
+:focus-visible {
+  outline: 3px solid var(--accent2);
+  outline-offset: 3px;
+}
+
+.page-title:focus {
+  outline: none;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+/* the beach canvas: fills the window, behind everything */
+#scene {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;           /* crop instead of stretching */
+  image-rendering: pixelated;  /* big sharp pixels */
+}
+
+/* the current page: also fills the window, and scrolls if needed */
+#app {
+  position: fixed;
+  inset: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+
+
+/* dark box with a slanted shape and a red bar on the left */
+.panel {
+  position: relative;
+  padding: calc(2.4 * var(--u)) calc(2.8 * var(--u)) calc(2.2 * var(--u)) calc(3.4 * var(--u));
+  background: var(--panel);
+  clip-path: polygon(2% 0, 100% 1.2%, 100% 100%, 0 98.8%);
+}
+
+.panel::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: calc(.6 * var(--u));
+  background: var(--accent);
+}
+
+/* small red label, e.g. "2-PERSON TEAM" */
+.kind {
+  margin: 0 0 calc(.6 * var(--u));
+  font: 700 calc(1 * var(--u)) var(--label);
+  letter-spacing: .04em;
+  color: var(--accent);
+}
+
+/* row of tags, e.g. the tech stack */
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: calc(.55 * var(--u));
+  margin: calc(1.1 * var(--u)) 0 calc(1.4 * var(--u));
+}
+
+.chip {
+  padding: calc(.35 * var(--u)) calc(.9 * var(--u));
+  font: 700 calc(.9 * var(--u)) var(--label);
+  background: var(--paper);
+  color: var(--ink);
+  transform: skewX(-12deg);
+}
+
+.chip.a {
+  background: var(--accent);   /* the first chip is red */
+}
+
+/* red date tag (Education cards, details panels) */
+.date-chip {
+  display: inline-block;
+  padding: calc(.4 * var(--u)) calc(1 * var(--u));
+  font: 700 calc(1.25 * var(--u)) var(--label);
+  white-space: nowrap;
+  background: var(--accent);
+  color: var(--ink);
+  transform: skewX(-12deg);
+}
+
+/* description bullet points with red triangles */
+.bullets {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.bullets li {
+  position: relative;
+  margin-bottom: calc(.75 * var(--u));
+  padding-left: calc(1.8 * var(--u));
+  font-size: var(--body-size);
+  line-height: 1.22;
+  letter-spacing: .02em;
+  color: var(--text);
+}
+
+/* the triangle: an empty box whose left border is drawn as a triangle */
+.bullets li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: .32em;
+  border-left: calc(.85 * var(--u)) solid var(--accent);
+  border-top: calc(.42 * var(--u)) solid transparent;
+  border-bottom: calc(.42 * var(--u)) solid transparent;
+}
+
+/* yellow button, e.g. "VIEW ON GITHUB" */
+.btn {
+  display: inline-block;
+  padding: calc(.4 * var(--u)) calc(2.2 * var(--u)) calc(.1 * var(--u));
+  font: calc(2.8 * var(--u)) var(--display);
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--ink);
+  background: var(--accent2);
+  clip-path: polygon(0 10%, 100% 0, 96% 100%, 3% 90%);
+  transition: transform .15s;
+}
+
+.btn:hover {
+  transform: translateX(6px) rotate(-1deg);
+}
+
+/* keyboard hints in the bottom right, e.g. [ESC] MENU */
+.hints {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: calc(.9 * var(--u));
+}
+
+.hint {
+  padding: calc(.45 * var(--u)) calc(1.1 * var(--u));
+  font: 700 calc(1.02 * var(--u)) var(--label);
+  white-space: nowrap;
+  color: var(--paper);
+  background: var(--ink);
+  border: 2px solid var(--paper);
+  transform: skewX(-12deg);
+}
+
+.hint kbd {
+  margin-right: .5em;
+  padding: 0 .5em;
+  font: inherit;
+  color: var(--ink);
+  background: var(--paper);
+}
+
+/* each hint has a keyboard name and a controller name (components.js);
+   show the controller one only while a controller is used (gamepad.js) */
+.hint .pad-key,
+.pad .hint .key {
+  display: none;
+}
+
+.pad .hint .pad-key {
+  display: inline;
+}
+
+.crt-toggle:hover {
+  color: var(--ink);
+  background: var(--accent);
+}
+
+/* ---------------------------------------------------------------------
+   PHONES (and any narrow or portrait screen)
+   The same "@media" line appears at the end of every CSS file: the rules
+   inside only apply when the screen is narrower than 820px or taller than wide.
+   --------------------------------------------------------------------- */
+
+@media (max-width: 820px), (max-aspect-ratio: 1/1) {
+  /* on phones, --u is a fixed size instead of following the window */
+  :root {
+    --u: 9px;
+    --body-size: 20px;
+  }
+
+  .kind,
+  .chip {
+    font-size: 10px;
+  }
+
+  .date-chip { font-size: 13px; }
+  .btn { font-size: 26px; }
+  .hint { font-size: 10px; }
+}
+
+
+/* keyboard hints are useless on touch screens (but keep the CRT button) */
+@media (hover: none) {
+  .hint:not(.crt-toggle) {
+    display: none;
+  }
+
+  /* ...unless a controller is plugged into the tablet or phone */
+  .pad .hint:not(.crt-toggle) {
+    display: block;
+  }
+}

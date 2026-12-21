@@ -4,17 +4,29 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Réda Alidrissi-Omari</title>
-  <meta name="description" content="Portfolio of Réda Alidrissi-Omari, Computer Engineering student at McGill University.">
+  <meta name="description" content="Portfolio website">
   <meta name="theme-color" content="#0c0a1c">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="fonts/fonts.css">
-  <link rel="stylesheet" href="css/style.css">
+
+  <!-- styles, one file per part of the site (the order matters: base first) -->
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/menu.css">
+  <link rel="stylesheet" href="css/page.css">
+  <link rel="stylesheet" href="css/experience.css">
+  <link rel="stylesheet" href="css/projects.css">
+  <link rel="stylesheet" href="css/education.css">
+  <link rel="stylesheet" href="css/skills.css">
+  <link rel="stylesheet" href="css/contact.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/player.css">
+  <link rel="stylesheet" href="css/crt.css">
 </head>
 <body>
-  <!-- animated beach background (js/scene.js) -->
+  <!-- animated beach background (js/scene/) -->
   <canvas id="scene" aria-hidden="true"></canvas>
 
-  <!-- the current page is drawn in here by js/main.js -->
+  <!-- the current page is drawn in here (js/navigation.js + js/pages/) -->
   <main id="app"></main>
 
   <!-- secret music player: click the moon 5 times -->
@@ -38,8 +50,8 @@
   <div class="wipe" id="wipe" aria-hidden="true"></div>
   <div class="crt" aria-hidden="true"></div>
 
-  <script src="js/content.js"></script>
-  <script src="js/scene.js"></script>
-  <script src="js/main.js"></script>
+  <!-- all the JavaScript starts from main.js, which loads the other files it needs.
+       type="module" lets the files use "import" / "export" to share code. -->
+  <script type="module" src="js/main.js"></script>
 </body>
 </html>

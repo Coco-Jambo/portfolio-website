@@ -1,0 +1,147 @@
+/* =====================================================================
+   PAGE.CSS: the frame shared by every section page
+
+   Title at the top, content in the middle, "MENU" button + hints at the
+   bottom, and the dark description panel used by Experience, Volunteering
+   and Projects.
+   Used by: js/components.js (headerHTML, footerHTML) and every page in js/pages/
+   ===================================================================== */
+
+.page {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  gap: calc(1.4 * var(--u));
+  height: 100%;
+  min-height: 560px;
+  padding: calc(2.4 * var(--u)) calc(4 * var(--u)) calc(2.2 * var(--u));
+}
+
+/* ---- title ---- */
+.page-head {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: calc(1.2 * var(--u));
+  transform: rotate(-3deg);
+  transform-origin: left;
+}
+
+.page-title {
+  margin: 0;
+  padding: calc(.5 * var(--u)) calc(4 * var(--u)) 0 calc(2 * var(--u));
+  font: 400 calc(7.6 * var(--u))/1 var(--display);
+  letter-spacing: .04em;
+  text-transform: uppercase;
+  color: var(--paper);
+  background: var(--ink);
+  clip-path: polygon(0 6%, 100% 0, 94% 100%, 3% 90%);
+}
+
+/* the one red letter in the title */
+.page-title em {
+  font-style: normal;
+  color: var(--accent);
+}
+
+/* the red tag next to the title, e.g. "01 / 04" */
+.page-sub {
+  margin-bottom: calc(.8 * var(--u));
+  padding: calc(.45 * var(--u)) calc(1.1 * var(--u));
+  font: 700 calc(1.1 * var(--u)) var(--label);
+  white-space: nowrap;
+  color: var(--ink);
+  background: var(--accent);
+  box-shadow: 4px 4px 0 var(--ink);
+  transform: rotate(4deg);
+}
+
+/* ---- body + footer ---- */
+.page-body {
+  min-height: 0;
+}
+
+.page-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: calc(1 * var(--u));
+}
+
+.back-btn {
+  padding: calc(.55 * var(--u)) calc(1.4 * var(--u));
+  font: 700 calc(1.1 * var(--u)) var(--label);
+  color: var(--paper);
+  background: var(--ink);
+  border: 2px solid var(--accent);
+  transform: skewX(-12deg);
+}
+
+.back-btn:hover {
+  color: var(--ink);
+  background: var(--accent);
+}
+
+/* ---- description panel (Experience, Volunteering, Projects) ---- */
+.detail {
+  max-height: 100%;
+  overflow-y: auto;   /* if the text is ever too long: scroll, don't cut */
+}
+
+.detail h2 {
+  margin: 0 0 calc(.4 * var(--u));
+  font: 400 calc(4.4 * var(--u))/.92 var(--display);
+  letter-spacing: .04em;
+  text-transform: uppercase;
+  color: var(--paper);
+}
+
+/* "Morgan Stanley · Montreal" + date */
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: calc(1 * var(--u));
+  margin-bottom: calc(1.4 * var(--u));
+  font-size: calc(1.6 * var(--u));
+  color: var(--muted);
+}
+
+.tech-label {
+  margin-top: calc(1.4 * var(--u));
+}
+
+.tech-label + .chips {
+  margin-top: 0;
+}
+
+/* ---------------------------------------------------------------------
+   PHONES (and any narrow or portrait screen)
+   The same "@media" line appears at the end of every CSS file: the rules
+   inside only apply when the screen is narrower than 820px or taller than wide.
+   --------------------------------------------------------------------- */
+
+@media (max-width: 820px), (max-aspect-ratio: 1/1) {
+  /* one column, normal height: the whole page scrolls */
+  .page {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    height: auto;
+    min-height: 100%;
+    padding: 22px 16px 22px;
+  }
+
+  .page-title { padding-right: 34px; font-size: min(17vw, 76px); }
+  .page-sub { font-size: 10px; }
+  .page-body { flex: 1; }
+  .back-btn { font-size: 10px; }
+
+  .detail {
+    max-height: none;    /* the page scrolls instead of the panel */
+    overflow: visible;
+  }
+
+  .detail h2 { font-size: 40px; }
+  .meta { font-size: 18px; }
+}

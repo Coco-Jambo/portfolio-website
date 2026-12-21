@@ -1,0 +1,348 @@
+/* =====================================================================
+   PROJECTS.CSS: the Projects page
+
+   Category tabs + project tabs on top, screenshot viewer on the left,
+   details on the right.
+   Used by: js/pages/projects.js
+   ===================================================================== */
+
+/* the top of the page: [ title | category tabs ] on the first line,
+   the tabs of the selected category's projects on the second */
+.projects-head {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  min-width: 0;
+}
+
+/* a slightly smaller title on this page, to leave room for the two rows of tabs */
+.page-projects .page-title {
+  font-size: calc(6.4 * var(--u));
+}
+
+.projects-top {
+  display: flex;
+  align-items: flex-end;
+  gap: calc(2.5 * var(--u));
+  min-width: 0;
+}
+
+/* ---- category tabs (FEATURED, FULL-STACK, AI, GAMES) ---- */
+.cat-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: calc(.5 * var(--u));
+  margin-bottom: calc(.8 * var(--u));
+  transform: rotate(-3deg);
+}
+
+.cat-tab {
+  padding: calc(.45 * var(--u)) calc(.85 * var(--u)) calc(.35 * var(--u));
+  font: 700 calc(.9 * var(--u)) var(--label);
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--paper);
+  background: var(--ink);
+  border: 2px solid var(--accent);
+  transform: skewX(-14deg);
+  transition: transform .12s;
+}
+
+.cat-tab:hover {
+  transform: skewX(-14deg) translateY(-3px);
+}
+
+.cat-tab.on {
+  color: var(--ink);
+  background: var(--accent2);
+  border-color: var(--ink);
+  box-shadow: 5px 5px 0 var(--ink);
+  transform: skewX(-14deg) translateY(-5px) scale(1.06);
+}
+
+/* ---- project tabs (the projects of the selected category, full names) ---- */
+/* on computers the tabs wrap onto a second line so every name stays visible;
+   on phones they form one row that scrolls sideways, and the selected tab is
+   scrolled into view (see setupProjectsPage in js/pages/projects.js).
+   The padding leaves room for the selected tab's lift and shadow. */
+.tabs {
+  position: relative;   /* so the JavaScript can measure where each tab is inside the row */
+  min-width: 0;
+  display: flex;
+  flex-wrap: wrap;      /* on computers: a second line if the names don't fit (phones: see the end of the file) */
+  gap: calc(.7 * var(--u)) calc(.8 * var(--u));
+  padding: calc(.6 * var(--u)) calc(1.2 * var(--u)) calc(.5 * var(--u)) calc(.6 * var(--u));
+  transform: rotate(-1.5deg);
+}
+
+.tab {
+  padding: calc(.4 * var(--u)) calc(1.2 * var(--u)) calc(.15 * var(--u));
+  font: calc(1.55 * var(--u)) var(--display);
+  letter-spacing: .04em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--paper);
+  background: var(--ink);
+  border: 2px solid var(--paper);
+  transform: skewX(-14deg);
+  transition: transform .12s;
+}
+
+.tab:hover {
+  transform: skewX(-14deg) translateY(-3px);
+}
+
+.tab.on {
+  color: var(--ink);
+  background: var(--accent);
+  border-color: var(--ink);
+  box-shadow: 5px 5px 0 var(--ink);
+  transform: skewX(-14deg) translateY(-6px) scale(1.05);
+}
+
+.tab b {
+  font-weight: 400;
+  opacity: .6;
+}
+
+/* ---- two columns: viewer | details ---- */
+.project {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: calc(3.2 * var(--u));
+  align-items: start;
+  height: 100%;
+}
+
+/* ---- screenshot viewer ---- */
+.viewer {
+  position: relative;
+  padding: calc(1 * var(--u)) calc(1.4 * var(--u)) 0;
+}
+
+/* the cream picture frame */
+.frame {
+  padding: calc(.8 * var(--u));
+  background: var(--paper);
+  transform: rotate(-2deg);
+  clip-path: polygon(0 2%, 100% 0, 99% 100%, 1% 98%);
+}
+
+/* the images sit side by side; scrolling snaps to one image at a time */
+.slides {
+  display: flex;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  aspect-ratio: 16 / 10;
+  max-height: calc(100vh - 26 * var(--u));   /* never taller than the space left */
+  background: #0e0d16;
+}
+
+.slides::-webkit-scrollbar {
+  display: none;
+}
+
+.slides > * {
+  flex: 0 0 100%;   /* each image takes the full width */
+  width: 100%;
+  height: 100%;
+  scroll-snap-align: start;
+}
+
+.slides img {
+  display: block;
+  object-fit: contain;
+}
+
+/* red triangle arrows */
+.arrow {
+  position: absolute;
+  top: 42%;
+  z-index: 2;
+  width: calc(3.2 * var(--u));
+  height: calc(4.6 * var(--u));
+  background: var(--accent);
+  transition: transform .12s;
+}
+
+.arrow.l {
+  left: 0;
+  clip-path: polygon(100% 0, 0 50%, 100% 100%);
+}
+
+.arrow.r {
+  right: 0;
+  clip-path: polygon(0 0, 100% 50%, 0 100%);
+}
+
+.arrow:hover {
+  transform: scale(1.15);
+}
+
+/* "1 / 3" */
+.counter {
+  position: absolute;
+  right: calc(3 * var(--u));
+  top: calc(-.6 * var(--u));
+  z-index: 3;
+  padding: calc(.1 * var(--u)) calc(1.1 * var(--u)) 0;
+  font: calc(2.3 * var(--u)) var(--display);
+  color: var(--paper);
+  background: var(--ink);
+  border: 2px solid var(--accent);
+  transform: rotate(-6deg);
+}
+
+/* thumbnails under the viewer */
+.thumbs {
+  display: flex;
+  gap: calc(1 * var(--u));
+  margin-top: calc(1.6 * var(--u));
+  padding-left: calc(1 * var(--u));
+  padding-bottom: 8px;
+  overflow-x: auto;
+  transform: rotate(-2deg);
+}
+
+.thumb {
+  flex: 0 0 auto;
+  width: calc(7 * var(--u));
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background: #0e0d16;
+  border: 3px solid var(--paper);
+  transform: skewX(-8deg);
+  opacity: .7;
+}
+
+.thumb img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.thumb.on {
+  border-color: var(--accent);
+  box-shadow: 4px 4px 0 var(--ink);
+  transform: skewX(-8deg) translateY(-5px);
+  opacity: 1;
+}
+
+/* with thumbnails, the image area is a bit shorter so everything fits */
+.viewer.multi .slides {
+  max-height: calc(100vh - 33 * var(--u));
+}
+
+/* ---- "NO SIGNAL" placeholder (shown when a project has no screenshots) ---- */
+.no-signal {
+  position: relative;
+  display: grid;
+  place-items: center;
+}
+
+/* the 7 TV test-pattern bars */
+.no-signal .bars {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  opacity: .55;
+}
+
+.no-signal .bars i {
+  flex: 1;
+}
+
+.no-signal .bars i:nth-child(1) { background: #c0c0c0; }
+.no-signal .bars i:nth-child(2) { background: #c0c000; }
+.no-signal .bars i:nth-child(3) { background: #00c0c0; }
+.no-signal .bars i:nth-child(4) { background: #00c000; }
+.no-signal .bars i:nth-child(5) { background: #c000c0; }
+.no-signal .bars i:nth-child(6) { background: #c00000; }
+.no-signal .bars i:nth-child(7) { background: #0000c0; }
+
+.no-signal p,
+.no-signal small {
+  position: relative;
+  margin: 0;
+  text-align: center;
+  color: var(--paper);
+  background: var(--ink);
+}
+
+.no-signal p {
+  align-self: end;
+  padding: calc(.3 * var(--u)) calc(2 * var(--u)) 0;
+  font: calc(4 * var(--u)) var(--display);
+  letter-spacing: .1em;
+  animation: blink 1.2s steps(1) infinite;
+}
+
+.no-signal small {
+  align-self: start;
+  padding: calc(.4 * var(--u)) calc(1 * var(--u));
+  font: 700 calc(.9 * var(--u)) var(--label);
+  color: var(--accent2);
+}
+
+@keyframes blink {
+  50% { opacity: .35; }
+}
+
+/* ---- details panel: slightly tighter on the Projects page ---- */
+.detail .btn {
+  margin-top: calc(.6 * var(--u));
+}
+
+/* the buttons under the description (GitHub, website...), side by side */
+.btn-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 calc(1.2 * var(--u));
+}
+
+.btn-row .btn {
+  font-size: calc(1.8 * var(--u));
+}
+
+.page-projects .detail h2 {
+  font-size: calc(3.3 * var(--u));
+}
+
+.page-projects .chips {
+  margin: calc(.8 * var(--u)) 0 calc(1.1 * var(--u));
+}
+
+.page-projects .bullets li {
+  margin-bottom: calc(.55 * var(--u));
+}
+
+/* ---------------------------------------------------------------------
+   PHONES (and any narrow or portrait screen)
+   The same "@media" line appears at the end of every CSS file: the rules
+   inside only apply when the screen is narrower than 820px or taller than wide.
+   --------------------------------------------------------------------- */
+
+@media (max-width: 820px), (max-aspect-ratio: 1/1) {
+  .project {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 22px;
+    height: auto;
+  }
+
+  .projects-top { flex-direction: column; align-items: flex-start; gap: 4px; }
+  .cat-tabs { margin-bottom: 6px; transform: rotate(-2deg); }
+  .cat-tab { font-size: 11px; }
+  .tabs { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: thin; transform: rotate(-1deg); }   /* phones: one row you swipe */
+  .tab { font-size: 15px; }
+  .viewer { padding: 8px 10px 0; }
+  .slides { max-height: none; }
+  .arrow { width: 26px; height: 40px; }
+  .counter { font-size: 20px; }
+  .thumb { width: 74px; }
+  .no-signal p { font-size: 32px; }
+  .no-signal small { font-size: 9px; }
+}

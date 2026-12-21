@@ -1,0 +1,298 @@
+/* =====================================================================
+   MENU.CSS: the main menu (name, tagline, intro box, menu items)
+
+   The name and the menu are placed with percentages, then rotated.
+   Used by: js/pages/menu.js
+   ===================================================================== */
+
+.menu-screen {
+  position: relative;
+  height: 100%;
+  min-height: 560px;
+  overflow: hidden;
+}
+
+/* the dark diagonal band behind the menu */
+.band {
+  position: absolute;
+  left: 55%;
+  top: -25%;
+  width: 70%;
+  height: 150%;
+  background: rgba(12, 10, 28, .6);
+  border-left: calc(1.1 * var(--u)) solid var(--accent);
+  transform: rotate(14deg);
+  pointer-events: none;
+}
+
+/* ---- name + tagline (top left) ---- */
+.name {
+  position: absolute;
+  left: 5.3%;
+  top: 6.5%;
+  transform: rotate(-6deg);
+  transform-origin: left top;
+}
+
+.name h1 {
+  margin: 0;
+  font-family: var(--display);
+  font-weight: 400;
+  letter-spacing: .03em;
+  text-transform: uppercase;
+  color: var(--paper);
+}
+
+.name .first {
+  display: block;
+  font-size: calc(11.8 * var(--u));
+  line-height: .78;   /* small = last name sits close under the first name */
+  text-shadow: calc(.5 * var(--u)) calc(.5 * var(--u)) 0 var(--accent);
+}
+
+.name .last {
+  display: block;
+  margin-left: calc(.4 * var(--u));
+  font-size: calc(5.8 * var(--u));
+  line-height: .9;
+  text-shadow: calc(.35 * var(--u)) calc(.35 * var(--u)) 0 var(--accent);
+}
+
+.tagline {
+  display: inline-block;
+  margin: calc(1.2 * var(--u)) 0 0 calc(.6 * var(--u));   /* gap under the last name */
+  padding: calc(.6 * var(--u)) calc(1.6 * var(--u)) calc(.5 * var(--u)) calc(1.1 * var(--u));
+  font: 700 calc(1.15 * var(--u)) var(--label);
+  color: var(--paper);
+  background: var(--ink);
+  clip-path: polygon(0 0, 100% 8%, 97% 100%, 2% 92%);
+}
+
+.tagline b {
+  color: var(--accent);
+}
+
+/* ---- short intro: a Persona-style dialogue box, right under the name ----
+   "top" uses the same unit as the name, so the gap stays the same on every
+   screen; the width stops just before the moon so it stays clickable. */
+.intro {
+  position: absolute;
+  left: calc(5.3% + 2.7 * var(--u));   /* 2.7 = lines up with the tagline's left edge */
+  top: calc(6.5% + 20 * var(--u));     /* 6.5% = same as the name's top; 20 = just under the tagline */
+  width: min(30%, calc(32 * var(--u)));
+  padding: calc(1.8 * var(--u)) calc(2.2 * var(--u)) calc(1.6 * var(--u));
+  background: var(--panel);
+  border: 3px solid var(--paper);
+  box-shadow: 8px 8px 0 var(--accent);
+  transform: rotate(-6deg);   /* same angle as the name */
+  transform-origin: left top;
+}
+
+.intro p {
+  margin: 0;
+  font-size: var(--body-size);
+  line-height: 1.25;
+  letter-spacing: .02em;
+  color: var(--text);
+}
+
+/* the "HELLO! ✕" tag sticking out of the top of the box: a button that hides / shows it */
+.intro-label {
+  position: absolute;
+  left: calc(1.6 * var(--u));
+  top: calc(-1.4 * var(--u));
+  padding: calc(.3 * var(--u)) calc(1 * var(--u));
+  font: 700 calc(1 * var(--u)) var(--label);
+  text-transform: uppercase;
+  color: var(--ink);
+  background: var(--accent2);
+  box-shadow: 3px 3px 0 var(--ink);
+  /* no rotation of its own: it follows the box, so it has the same angle as the name */
+}
+
+.intro-label:hover {
+  background: var(--accent);
+}
+
+/* hidden: only the "▶ HELLO!" tag stays, so the beach and the moon are visible */
+.intro.closed {
+  padding: 0;
+  background: none;
+  border-color: transparent;
+  box-shadow: none;
+}
+
+.intro.closed p {
+  display: none;
+}
+
+/* ---- the menu (right side) ---- */
+.menu-list {
+  position: absolute;
+  left: 57.6%;
+  top: 25%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  transform: rotate(-9deg);
+}
+
+/* staircase: each item is pushed right by its number (--i is set in main.js) */
+.menu-list li {
+  position: relative;
+  margin-left: calc(var(--i) * 1.8 * var(--u));
+}
+
+.menu-list a {
+  position: relative;
+  display: inline-block;
+  font: calc(4.3 * var(--u))/.98 var(--display);
+  letter-spacing: .03em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--paper);
+  text-shadow: var(--outline), 7px 7px 0 var(--ink);
+}
+
+/* the small "01", "02"... with a dark outline so they stand out from the red line */
+.menu-list .num {
+  position: relative;
+  top: calc(.5 * var(--u));
+  margin-right: calc(.8 * var(--u));
+  vertical-align: top;
+  font: 700 calc(1.8 * var(--u)) var(--label);
+  color: var(--accent);
+  text-shadow:
+    2px 0 var(--ink), -2px 0 var(--ink), 0 2px var(--ink), 0 -2px var(--ink),
+    2px 2px var(--ink), -2px -2px var(--ink), 2px -2px var(--ink), -2px 2px var(--ink),
+    3px 3px 0 var(--ink);
+}
+
+/* ---- the selected item (main.js moves the "sel" class around) ---- */
+.menu-list li.sel a {
+  z-index: 1;
+  margin: calc(.7 * var(--u)) 0 calc(1 * var(--u)) calc(-2.8 * var(--u));
+  padding-left: calc(2.8 * var(--u));
+  font-size: calc(6.9 * var(--u));
+  color: var(--ink);
+  text-shadow: none;
+}
+
+.menu-list li.sel .num {
+  top: calc(1 * var(--u));
+  font-size: calc(2.1 * var(--u));
+  color: var(--paper);
+}
+
+/* two jagged banners behind the selected text: cream (::before) and red (::after) */
+.menu-list li.sel a::before,
+.menu-list li.sel a::after {
+  content: '';
+  position: absolute;
+  inset: -4px calc(-2.8 * var(--u)) 4px calc(-.7 * var(--u));
+  clip-path: polygon(0 22%, 7% 0, 100% 12%, 95% 62%, 100% 100%, 9% 86%, 3% 100%);
+}
+
+.menu-list li.sel a::before {
+  z-index: -2;
+  background: var(--paper);
+  transform: translate(10px, 8px) rotate(2deg);   /* offset, so it peeks out */
+}
+
+.menu-list li.sel a::after {
+  z-index: -1;
+  background: var(--accent);
+  animation: pop .18s steps(3);   /* 3 choppy frames */
+}
+
+@keyframes pop {
+  from {
+    transform: scaleX(.3);
+    transform-origin: left;
+  }
+}
+
+/* the yellow arrow: an empty box whose left border is drawn as a triangle */
+.menu-list li.sel::before {
+  content: '';
+  position: absolute;
+  z-index: 2;   /* drawn on top of the banner */
+  left: calc(-4.9 * var(--u));
+  top: calc(2.6 * var(--u));
+  border-left: calc(3.2 * var(--u)) solid var(--accent2);
+  border-top: calc(1.8 * var(--u)) solid transparent;
+  border-bottom: calc(1.8 * var(--u)) solid transparent;
+  filter: drop-shadow(5px 5px 0 var(--ink));
+}
+
+.menu-foot {
+  position: absolute;
+  right: calc(2.8 * var(--u));
+  bottom: calc(2.4 * var(--u));
+}
+
+/* ---------------------------------------------------------------------
+   PHONES (and any narrow or portrait screen)
+   The same "@media" line appears at the end of every CSS file: the rules
+   inside only apply when the screen is narrower than 820px or taller than wide.
+   --------------------------------------------------------------------- */
+
+@media (max-width: 820px), (max-aspect-ratio: 1/1) {
+  /* one column instead of absolute positions */
+  .menu-screen {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 28px;
+    height: auto;
+    min-height: 100%;
+    padding: 28px 20px 24px;
+  }
+
+  .band {
+    display: none;
+  }
+
+  .name,
+  .menu-list,
+  .menu-foot {
+    position: relative;
+    left: auto;
+    top: auto;
+    right: auto;
+    bottom: auto;
+  }
+
+  .name { transform: rotate(-4deg); }
+  .name .first { font-size: min(30vw, 130px); }
+  .name .last { font-size: min(11.5vw, 60px); }
+  .tagline { margin-top: 8px; font-size: 11px; }
+
+  .intro {
+    position: relative;
+    left: auto;
+    top: auto;
+    width: auto;
+    margin-top: -6px;   /* pulls it up against the 28px gap of the menu column */
+    margin-left: 14px;  /* lines up with the tagline */
+    padding: 20px 18px 16px;
+    transform: rotate(-4deg);   /* same angle as the name on phones */
+  }
+
+  .intro-label { left: 14px; top: -12px; font-size: 10px; }
+
+  .menu-list { margin: 16px 0 0 48px; transform: rotate(-5deg); }
+  .menu-list li { margin-left: calc(var(--i) * 6px); }
+  .menu-list a { font-size: min(10vw, 44px); }
+  .menu-list li.sel a { font-size: min(13.5vw, 60px); }
+  .menu-list .num { top: 4px; font-size: 13px; }
+  .menu-list li.sel .num { top: 8px; font-size: 15px; }
+
+  .menu-list li.sel::before {
+    left: -36px;
+    top: 22px;
+    border-left-width: 24px;
+    border-top-width: 13px;
+    border-bottom-width: 13px;
+  }
+}

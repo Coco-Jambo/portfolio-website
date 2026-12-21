@@ -1,0 +1,76 @@
+// =====================================================================
+//  SCENE/PIXELS.JS: the picture we draw into, and how to draw triangles
+//
+//  "pixels" holds 3 numbers (red, green, blue) for every pixel of the
+//  480x300 picture, row after row. Pixel (x, y) starts at (y * W + x) * 3.
+//  The other scene files draw into it; scene.js copies it to the canvas.
+// =====================================================================
+
+import { W, H } from './settings.js';
+
+
+// A Float32Array is a list of numbers with a fixed size (fast for big pictures)
+export const pixels = new Float32Array(W * H * 3);
+
+
+export function setPixel(x, y, color) {
+  const i = (y * W + x) * 3;
+  pixels[i] = color[0];
+  pixels[i + 1] = color[1];
+  pixels[i + 2] = color[2];
+}
+
+
+// Which side of the line going from a to b is the point (px, py)?
+// The answer is positive on one side, negative on the other, and 0 right
+// on the line. Its size is twice the area of the triangle (a, b, point).
+// (This is the "cross product" of the vectors a->b and a->point.)
+function edge(a, b, px, py) {
+  return (b[0] - a[0]) * (py - a[1]) - (b[1] - a[1]) * (px - a[0]);
+}
+
+
+// Fill a triangle with corners p0, p1, p2 (each [x, y]).
+// Each corner can have its own colour, blended across the triangle
+// (called "Gouraud shading", like on the PS1).
+// For each pixel in the triangle's bounding box, w0 / w1 / w2 say how close
+// the pixel is to each corner; if one of them is negative, the pixel is outside.
+// (docs/background.md explains this with a drawing.)
+export function triangle(p0, p1, p2, c0, c1 = c0, c2 = c0) {
+  const area = edge(p0, p1, p2[0], p2[1]);
+  if (area === 0) return;   // the 3 corners are on one line: nothing to draw
+  const sign = Math.sign(area);   // corners listed clockwise or not: flip so "inside" is positive
+  const size = Math.abs(area);
+
+  // the smallest rectangle around the triangle (kept inside the picture)
+  const minX = Math.max(0, Math.floor(Math.min(p0[0], p1[0], p2[0])));
+  const maxX = Math.min(W - 1, Math.floor(Math.max(p0[0], p1[0], p2[0])));
+  const minY = Math.max(0, Math.floor(Math.min(p0[1], p1[1], p2[1])));
+  const maxY = Math.min(H - 1, Math.floor(Math.max(p0[1], p1[1], p2[1])));
+
+  for (let y = minY; y <= maxY; y++) {
+    for (let x = minX; x <= maxX; x++) {
+      const px = x + .5;   // centre of the pixel
+      const py = y + .5;
+      // each w is the area of the small triangle made by the pixel and the
+      // OPPOSITE side: the closer the pixel is to a corner, the bigger its w
+      const w0 = sign * edge(p1, p2, px, py);
+      const w1 = sign * edge(p2, p0, px, py);
+      const w2 = sign * edge(p0, p1, px, py);
+      if (w0 < 0 || w1 < 0 || w2 < 0) continue;   // outside: skip this pixel
+
+      // w0 + w1 + w2 = size, so dividing by size gives three shares that add up to 1
+      const i = (y * W + x) * 3;
+      for (let k = 0; k < 3; k++) {
+        pixels[i + k] = (c0[k] * w0 + c1[k] * w1 + c2[k] * w2) / size;
+      }
+    }
+  }
+}
+
+
+// A 4-sided shape = 2 triangles
+export function quad(a, b, c, d, color) {
+  triangle(a, b, c, color);
+  triangle(a, c, d, color);
+}

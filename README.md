@@ -18,7 +18,7 @@ laid out like a videogame menu.
 
 Plain **HTML, CSS and JavaScript**.
 
-- **The beach is rendered in software.** `js/scene.js` draws a small 3D scene at 480×300 into a
+- **The beach is rendered in software.** `js/scene/` draws a small 3D scene at 480×300 into a
   `<canvas>` every frame, pixel by pixel, then the browser scales it up with nearest-neighbour filtering.
   It borrows tricks from the PS1, Saturn and Genesis:
   - the sea and sand are a flat plane projected per pixel (like the Sega Saturn's "infinite floor"), with wave lines that thin out toward the horizon and a per-row sway like old raster effects
@@ -26,41 +26,50 @@ Plain **HTML, CSS and JavaScript**.
   - colours are cut down to 15-bit with 4×4 ordered (Bayer) dithering, like the PS1's GPU
   - a barrel-distortion lookup table bends the image like a curved CRT screen, with red and blue sampled slightly apart for colour fringing at the edges
 - **The CRT look** on top (rounded tube corners, scanlines, phosphor grille, glare, flicker) is a single CSS overlay. It can be switched off with the *CRT ON/OFF* button.
-- **The pages** are generated from one data file, `js/content.js`, by `js/main.js`. Navigation uses the URL hash (`#/projects/2`), so the back button and direct links work.
+- **The pages** are generated from one data file, `js/content.js`, by small ES modules (one per page). Navigation uses the URL hash (`#/projects/2`), so the back button and direct links work.
 - **Accessible by default:** keyboard navigation everywhere, and visitors with *reduce motion* turned on get a still background with no animations.
 
 The whole site, fonts included, is under 200 KB.
 
 ```
-index.html        page skeleton
-js/content.js     all the text (CV content)
-js/main.js        pages, navigation, image carousel
-js/scene.js       the animated retro beach
-css/style.css     styling
-fonts/            self-hosted pixel fonts
+index.html          page skeleton
+js/main.js          starting point: switches everything on
+js/content.js       all the text (CV content)
+js/pages/           one file per page (menu, education, experience, projects...)
+js/scene/           the animated retro beach (sky, sea, palms, CRT bend...)
+js/*.js             navigation, keyboard, CRT button, music player
+css/                one stylesheet per part of the site
+fonts/              self-hosted pixel fonts
 ```
+
+A guided tour of the code, written for JavaScript beginners, is in
+[docs/how-it-works.md](docs/how-it-works.md).
 
 ## Controls
 
-| Where       | Keys                                      |
-|-------------|-------------------------------------------|
-| Menu        | ↑ ↓ to choose, Enter to open              |
-| Any page    | Esc to go back to the menu                |
-| Experience  | ↑ ↓ to switch job                         |
-| Projects    | ← → for images, Q / E to switch project   |
+| Where       | Keyboard                                  | Controller                     |
+|-------------|-------------------------------------------|--------------------------------|
+| Menu        | ↑ ↓ to choose, Enter to open              | D-pad / stick, A to open       |
+| Any page    | Esc to go back to the menu                | B                              |
+| Experience  | ↑ ↓ to switch job                         | D-pad / stick                  |
+| Projects    | ← → for images, Q / E to switch project   | D-pad / stick, LB / RB         |
 
 Everything also works with the mouse, the mouse wheel and touch (swipe through screenshots).
+Controllers (Xbox, PlayStation, Switch Pro...) are picked up after the first button press.
 
 *There might be a secret somewhere on the beach.* 🌙
 
 ## Running it locally
 
-Open `index.html` in a browser, or serve the folder:
+The JavaScript uses ES modules, which browsers only load from a web server
+(double-clicking `index.html` won't work). Serve the folder:
 
 ```bash
 python3 -m http.server 8000
 # then open http://localhost:8000
 ```
+
+or, in VS Code, use the **Live Server** extension (right-click `index.html` → *Open with Live Server*).
 
 ## Credits
 

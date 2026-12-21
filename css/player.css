@@ -1,0 +1,127 @@
+/* =====================================================================
+   PLAYER.CSS: the secret music player (click the moon 5 times)
+
+   Used by: js/music-player.js
+   ===================================================================== */
+
+.player {
+  position: fixed;
+  left: calc(3 * var(--u));
+  bottom: calc(7.5 * var(--u));
+  z-index: 30;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: min(440px, calc(100vw - 32px));
+  min-height: 84px;
+  padding: 10px 26px;
+  background: var(--ink);
+  border: 3px solid var(--paper);
+  clip-path: polygon(0 8%, 100% 0, 97% 100%, 2% 92%);
+  transform: rotate(-3deg);
+  animation: popIn .35s steps(4);
+}
+
+@keyframes popIn {
+  from { transform: rotate(-3deg) scale(.2); }
+}
+
+/* the octagon "record" that spins while playing */
+.disc {
+  position: relative;
+  flex: 0 0 auto;
+  width: 48px;
+  height: 48px;
+  background: var(--accent);
+  border: 3px solid var(--paper);
+  clip-path: polygon(30% 0, 70% 0, 100% 30%, 100% 70%, 70% 100%, 30% 100%, 0 70%, 0 30%);
+}
+
+.disc::after {
+  content: '';
+  position: absolute;
+  inset: 15px;
+  background: var(--ink);
+}
+
+.player.playing .disc {
+  animation: spin 1.2s steps(8) infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.player-meta {
+  flex: 1;
+  min-width: 0;
+  line-height: 1.1;
+}
+
+.player-meta small {
+  font: 700 11px var(--label);
+  color: var(--accent);
+}
+
+.player-meta div {
+  font-size: 22px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;   /* "…" if the title is too long */
+}
+
+.player-ctrls {
+  display: flex;
+  gap: 5px;
+}
+
+.player-ctrls button {
+  padding: 4px 7px;
+  font: 700 14px var(--label);
+  color: var(--ink);
+  background: var(--paper);
+}
+
+.player-ctrls button:hover {
+  background: var(--accent);
+}
+
+/* "★ SECRET FOUND! ★" */
+.secret {
+  position: fixed;
+  left: calc(4 * var(--u));
+  bottom: calc(7.5 * var(--u) + 104px);
+  z-index: 31;
+  font: 700 14px var(--label);
+  color: var(--accent2);
+  text-shadow: 2px 2px 0 var(--ink);
+  transform: rotate(-8deg);
+  animation: blink .5s steps(1) 6;
+}
+
+/* ---------------------------------------------------------------------
+   PHONES (and any narrow or portrait screen)
+   The same "@media" line appears at the end of every CSS file: the rules
+   inside only apply when the screen is narrower than 820px or taller than wide.
+   --------------------------------------------------------------------- */
+
+@media (max-width: 820px), (max-aspect-ratio: 1/1) {
+  /* the music player is docked at the very bottom, a bit smaller */
+  .player {
+    left: 12px;
+    right: 12px;
+    bottom: 10px;
+    width: auto;
+    min-height: 64px;
+    padding: 8px 18px;
+    gap: 10px;
+  }
+
+  .disc { width: 38px; height: 38px; }
+  .disc::after { inset: 11px; }
+  .player-meta div { font-size: 18px; }
+  .secret { left: 24px; bottom: 92px; }
+
+  /* while the player is open, leave room under the page so nothing stays hidden behind it */
+  body.player-open #app { padding-bottom: 90px; }
+}

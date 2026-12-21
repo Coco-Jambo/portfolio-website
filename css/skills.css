@@ -1,0 +1,50 @@
+/* =====================================================================
+   SKILLS.CSS: the Skills page
+
+   One card per skill category, each with a row of tags.
+   Used by: js/pages/skills.js
+   ===================================================================== */
+
+.skills {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));   /* 3 cards per row */
+  gap: calc(2.2 * var(--u));
+  align-content: start;
+  padding-top: calc(.8 * var(--u));
+}
+
+.skill-card {
+  transform: rotate(calc(var(--i) * .5deg - 1.2deg));
+}
+
+.skill-card .kind {
+  font-size: calc(1.15 * var(--u));
+}
+
+.skill-card .chips {
+  margin-bottom: 0;
+}
+
+.skill-card .chip {
+  padding: calc(.2 * var(--u)) calc(.9 * var(--u)) calc(.1 * var(--u));
+  font: calc(1.55 * var(--u)) var(--body);
+  letter-spacing: .03em;
+}
+
+/* ---------------------------------------------------------------------
+   PHONES (and any narrow or portrait screen)
+   The same "@media" line appears at the end of every CSS file: the rules
+   inside only apply when the screen is narrower than 820px or taller than wide.
+   --------------------------------------------------------------------- */
+
+@media (max-width: 820px), (max-aspect-ratio: 1/1) {
+  /* one card per row */
+  .skills {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 18px;
+    padding: 0;
+  }
+
+  .skill-card .kind { font-size: 11px; }
+  .skill-card .chip { font-size: 17px; }
+}

@@ -1,5 +1,7 @@
 .claude/
 concepts/
+docs/how-it-works.md
+docs/background.md
 .DS_Store
 Thumbs.db
 *:Zone.Identifier
