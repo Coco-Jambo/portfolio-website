@@ -43,7 +43,7 @@ export function readAddress() {
   // split('/') cuts it at every "/":  ['#', 'projects', '2']
   const parts = location.hash.split('/');
 
-  // "||" means "or else": if there's no parts[1], use '' (empty text) instead
+  // If there's no parts[1], use '' (empty text) instead
   const id = parts[1] || '';
 
   // parseInt turns the text '2' into the number 2 (the 10 means "in base 10").
