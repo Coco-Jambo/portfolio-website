@@ -44,9 +44,6 @@ css/                one stylesheet per part of the site
 fonts/              self-hosted pixel fonts
 ```
 
-A guided tour of the code, written for JavaScript beginners, is in
-[docs/how-it-works.md](docs/how-it-works.md).
-
 ## Controls
 
 | Where       | Keyboard                                  | Controller                     |
