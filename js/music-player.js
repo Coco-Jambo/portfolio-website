@@ -1,7 +1,7 @@
 // =====================================================================
 //  MUSIC-PLAYER.JS: the easter egg
 //
-//  Clicking the moon 5 times reveals a small music player that plays the
+//  Clicking the moon 3 times reveals a small music player that plays the
 //  tracks listed in content.js (music: [...]), shuffled: every track plays
 //  once in a random order, then the order is shuffled again.
 //  The HTML is in index.html (<div id="player">), styled by css/player.css
@@ -25,7 +25,7 @@ let order = shuffled(tracks.length);   // the play order: track numbers in a ran
 let position = 0;                      // where we are in that order (0 = first)
 
 // How many times the moon was clicked. It isn't saved, so it starts at 0
-// every time the page is loaded (or refreshed): 5 clicks unlock the player.
+// every time the page is loaded (or refreshed): 3 clicks unlock the player.
 // After that, during the same visit, a single click brings it back.
 let moonClicks = 0;
 
@@ -42,7 +42,7 @@ export function setupMusicPlayer() {
 
     Scene.flashMoon();
     moonClicks++;   // add 1
-    if (moonClicks >= 5 && player.hidden) showPlayer();
+    if (moonClicks >= 3 && player.hidden) showPlayer();
   });
 
   // the four buttons. "() => skipTrack(-1)" is a small function that calls
@@ -72,8 +72,8 @@ function showPlayer() {
   setIntroHidden(true);                         // the intro box would overlap the player
 
   // "★ SECRET FOUND! ★" for 3.5 seconds, only when it was just unlocked
-  // (the 5th click), not when a single click brings the player back
-  if (moonClicks === 5) {
+  // (the 3rd click), not when a single click brings the player back
+  if (moonClicks === 3) {
     secretMessage.hidden = false;
     setTimeout(() => {
       secretMessage.hidden = true;
